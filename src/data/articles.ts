@@ -689,6 +689,7 @@ export const articles: Article[] = [
     category: "Brand Strategy",
     title: "How a Rebranding Agency Transforms Your Business",
     excerpt: "Most rebrands fail for the same reason: they start with a new logo instead of new intelligence. Here's the Intelligence, Strategy and Execution framework a rebranding agency actually runs through, and why the order determines whether you get a distinct brand or just a different-looking version of the same one.",
+    hideStandfirst: true,
     readTime: "7 min read",
     date: "November 2026",
     headerImage: "/images/blog/benefits-of-a-rebranding-agency/benefits-of-a-rebranding-agency-hero.jpg",
