@@ -133,7 +133,9 @@ export default function InsightsPage() {
   // All non-featured posts render into the HTML; showAllArticles only
   // controls which ones are CSS-hidden, so the full catalog stays crawlable
   // without waiting on a "See All Blogs" click.
-  const remainingArticles = articles.slice(1);
+  // Sorted newest-first by publishedISO (string comparison works since it's
+  // always "YYYY-MM-DD") rather than relying on array insertion order.
+  const remainingArticles = [...articles.slice(1)].sort((a, b) => b.publishedISO.localeCompare(a.publishedISO));
   const remainingCount = showAllArticles ? 0 : Math.max(0, remainingArticles.length - INITIAL_LIMIT);
 
   return (
