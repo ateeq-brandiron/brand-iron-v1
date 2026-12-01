@@ -81,6 +81,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         image={article.headerImage}
         url={`https://brandiron.net/blog/${article.slug}/`}
         datePublished={article.isGuide ? undefined : article.publishedISO}
+        category={article.category}
+        readTime={article.readTime}
       />
       {faqItems.length > 0 && (
         <script
