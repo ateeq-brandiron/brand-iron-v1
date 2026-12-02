@@ -328,10 +328,10 @@ export const articles: Article[] = [
 
       { type: "h2", text: "The Framework: Intelligence, Strategy, Execution" },
       { type: "p", text: "Before you spend a dime on a new resource, understand the three parts that make marketing work. Without all three, you're throwing spaghetti at the wall." },
-      { type: "p", text: "Intelligence. Who you are, who your audience is, what the market looks like. The most overlooked resource here is social sentiment — not how many likes you got, but the feeling underneath the conversation." },
-      { type: "p", text: "Strategy. Not a 50-page document in a drawer. A roadmap for converting intelligence into positioning. Research on the first five years of small business marketing points the same way: owners who formalize strategy before scaling last longer (Walden University, 2021).",
+      { type: "p", bold: "Intelligence.", text: "Who you are, who your audience is, what the market looks like. The most overlooked resource here is social sentiment — not how many likes you got, but the feeling underneath the conversation." },
+      { type: "p", bold: "Strategy.", text: "Not a 50-page document in a drawer. A roadmap for converting intelligence into positioning. Research on the first five years of small business marketing points the same way: owners who formalize strategy before scaling last longer (Walden University, 2021).",
         links: [{ text: "Walden University, 2021", href: "https://scholarworks.waldenu.edu/cgi/viewcontent.cgi?article=5117&context=dissertations" }] },
-      { type: "p", text: "Execution. Posting, emailing, selling. Without the other two, it's noise. The SBDCNet digital marketing guide covers the basics: budgeting, consumer behavior, and which metrics tie to ROI.",
+      { type: "p", bold: "Execution.", text: "Posting, emailing, selling. Without the other two, it's noise. The SBDCNet digital marketing guide covers the basics: budgeting, consumer behavior, and which metrics tie to ROI.",
         links: [{ text: "SBDCNet digital marketing guide", href: "https://www.sbdcnet.org/small-business-help-topics/digital-marketing-basics" }] },
 
       { type: "h3", text: "Why System Replacement Fails" },
