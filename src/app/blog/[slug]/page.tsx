@@ -8,16 +8,22 @@ import FaqAccordion from "@/components/FaqAccordion";
 
 const linkStyle: React.CSSProperties = { color: "#c46305", textDecoration: "underline", textUnderlineOffset: 2 };
 
-function renderWithLinks(text: string, links?: ArticleLink[]) {
-  if (!links || links.length === 0) return text;
-  const escaped = links.map(l => l.text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+function renderWithLinks(text: string, links?: ArticleLink[], boldTerms?: string[]) {
+  if ((!links || links.length === 0) && (!boldTerms || boldTerms.length === 0)) return text;
+  const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const escaped = [...(links ?? []).map(l => l.text), ...(boldTerms ?? [])].map(escapeRe);
   const parts = text.split(new RegExp(`(${escaped.join("|")})`, "g"));
   return parts.map((part, i) => {
-    const match = links.find(l => l.text === part);
-    if (!match) return part;
-    return /^https?:\/\//.test(match.href)
-      ? <a key={i} href={match.href} target="_blank" rel="noopener noreferrer" style={linkStyle}>{part}</a>
-      : <Link key={i} href={match.href} style={linkStyle}>{part}</Link>;
+    const linkMatch = links?.find(l => l.text === part);
+    if (linkMatch) {
+      return /^https?:\/\//.test(linkMatch.href)
+        ? <a key={i} href={linkMatch.href} target="_blank" rel="noopener noreferrer" style={linkStyle}>{part}</a>
+        : <Link key={i} href={linkMatch.href} style={linkStyle}>{part}</Link>;
+    }
+    if (boldTerms?.includes(part)) {
+      return <strong key={i} style={{ color: "#1a1a1a" }}>{part}</strong>;
+    }
+    return part;
   });
 }
 
@@ -253,7 +259,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             return (
               <p key={i} style={{ fontSize: 17, lineHeight: 1.85, color: "#444", marginBottom: 22 }}>
                 {block.bold && <strong style={{ color: "#1a1a1a" }}>{block.bold} </strong>}
-                {renderWithLinks(block.text, block.links)}
+                {renderWithLinks(block.text, block.links, block.boldTerms)}
               </p>
             );
           })}

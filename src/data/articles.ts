@@ -1,7 +1,7 @@
 export type ArticleLink = { text: string; href: string };
 
 export type ArticleBlock =
-  | { type: "p"; text: string; bold?: string; links?: ArticleLink[] }
+  | { type: "p"; text: string; bold?: string; links?: ArticleLink[]; boldTerms?: string[] }
   | { type: "h2"; text: string }
   | { type: "h3"; text: string }
   | { type: "ul"; items: (string | { bold: string; text: string; boldHref?: string; links?: ArticleLink[] })[] }
@@ -612,7 +612,8 @@ export const articles: Article[] = [
 
       { type: "h2", text: "Alignment Signs: The Inside Doesn't Match the Outside" },
       { type: "h3", text: "1. The Intelligence, Strategy and Execution gap" },
-      { type: "p", text: "Brands fail when these three fall out of alignment. Intelligence: you no longer understand your audience's current pain points or how they perceive you. Strategy: your growth plan doesn't match the identity you present. Execution: your materials look cheap next to the strategy they're supposed to carry." },
+      { type: "p", text: "Brands fail when these three fall out of alignment. Intelligence: you no longer understand your audience's current pain points or how they perceive you. Strategy: your growth plan doesn't match the identity you present. Execution: your materials look cheap next to the strategy they're supposed to carry.",
+        boldTerms: ["Intelligence", "Strategy", "Execution"] },
       { type: "p", text: "Great product, mismatched marketing, is a gap. Rebranding closes it." },
 
       { type: "h3", text: "2. Your team can't explain what you do simply" },
