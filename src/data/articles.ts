@@ -664,9 +664,9 @@ export const articles: Article[] = [
         { bold: "Rebrand:", text: " strategic change to positioning, messaging and identity." },
         { bold: "Refresh:", text: " visual and tonal update with positioning intact." },
         { bold: "Nine signs:", text: " ordinary positioning, new markets, perception gap, underperforming website, no message dwell time, rogue sales materials, Intelligence-Strategy-Execution gap, internal misalignment, merger or pivot." },
-        "Rule: start with a strategist, not a designer.",
-        "Rule: never run a rebrand without an SEO migration plan.",
-        "Rule: if the business hasn't changed, a refresh is usually enough.",
+        { bold: "Rule:", text: " start with a strategist, not a designer." },
+        { bold: "Rule:", text: " never run a rebrand without an SEO migration plan." },
+        { bold: "Rule:", text: " if the business hasn't changed, a refresh is usually enough." },
         { bold: "Framework:", text: " Intelligence, Strategy, Execution." },
       ] },
 
