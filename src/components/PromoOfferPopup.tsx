@@ -13,7 +13,7 @@ import { labelStyle, inputStyle, modalCloseButtonStyle } from "./modalFormStyles
 const OFFER_END = new Date("2027-01-01T00:00:00");
 const DISMISSED_KEY = "bi-promo-25-dismissed";
 const SUPPRESSED_ROUTES = ["/growth-review/", "/contact/"];
-const SHOW_DELAY_MS = 25000;
+const SHOW_DELAY_MS = 12000;
 
 export default function PromoOfferPopup() {
   const pathname = usePathname();
