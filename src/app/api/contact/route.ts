@@ -38,9 +38,10 @@ export async function POST(request: Request) {
   // Each source form declares its own formId (see src/app/contact/page.tsx,
   // src/components/AuditModal.tsx, src/components/GrowthReviewModal.tsx,
   // src/components/WebsiteInquiryModal.tsx, src/components/OutboundStrategyReviewModal.tsx,
-  // src/components/RevenueStrategistModal.tsx). Only one SharpSpring list exists
-  // today, so every form falls back to it; a form-specific env var (once
-  // provided) takes over automatically without any other code changes.
+  // src/components/RevenueStrategistModal.tsx, src/components/PromoOfferPopup.tsx). Only
+  // one SharpSpring list exists today, so every form falls back to it; a
+  // form-specific env var (once provided) takes over automatically without
+  // any other code changes.
   const FORM_LABELS: Record<string, string> = {
     general_inquiry: "General Inquiry",
     ai_visibility_audit: "AI Visibility Audit",
@@ -49,6 +50,7 @@ export async function POST(request: Request) {
     branding_proposal: "Branding Proposal",
     outbound_strategy_review: "Outbound Strategy Review",
     revenue_strategist_review: "Revenue Engineering Strategist Review",
+    promo_25_off: "Year-End 25% Off Promo",
     newsletter: "Newsletter Signup",
   };
   const formLabel = FORM_LABELS[formId as string] || "Website Form";
@@ -61,6 +63,7 @@ export async function POST(request: Request) {
     branding_proposal: process.env.SHARPSPRING_BRANDING_PROPOSAL_LIST_ID,
     outbound_strategy_review: process.env.SHARPSPRING_OUTBOUND_STRATEGY_REVIEW_LIST_ID,
     revenue_strategist_review: process.env.SHARPSPRING_REVENUE_STRATEGIST_LIST_ID,
+    promo_25_off: process.env.SHARPSPRING_PROMO_25_OFF_LIST_ID,
     newsletter: process.env.SHARPSPRING_NEWSLETTER_LIST_ID,
   };
   const listID = LIST_ID_BY_FORM[formId as string] || process.env.SHARPSPRING_CONTACT_FORM_LIST_ID;

@@ -6,6 +6,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ChunkErrorRecovery from "@/components/ChunkErrorRecovery";
+import PromoOfferPopup from "@/components/PromoOfferPopup";
 import OrganizationSchema from "@/components/OrganizationSchema";
 import WebSiteSchema from "@/components/WebSiteSchema";
 
@@ -112,6 +113,7 @@ export default function RootLayout({
         <OrganizationSchema />
         <WebSiteSchema />
         <ChunkErrorRecovery />
+        <PromoOfferPopup />
         <Navbar />
         {children}
         <Footer />
