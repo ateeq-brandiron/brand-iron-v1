@@ -98,14 +98,15 @@ export default function RootLayout({
             gtag('config', 'G-BDTVFDLTDK');
           `}
         </Script>
-        {/* Site2CRM visitor identification (Asana: Integrate Site2CRM to Brand
-            Iron and Sage Websites). Loaded site-wide for outbound-campaign
-            lead tracking. No data-container div is rendered yet - pending
-            confirmation from Site2CRM support on whether identification
-            fires without the matching lead-capture form being present. */}
+        {/* Site2CRM AI chat widget (Asana: Integrate Site2CRM to Brand Iron
+            and Sage Websites). Site2CRM is lead capture only - it does not
+            identify anonymous visitors - so the earlier form-widget script
+            (no container, captured nothing) is replaced by this site-wide
+            chat bubble. Widget is configured in site2crm.io > AI Chat Widget
+            ("Brand Iron"); leads sync from there via Zapier to SharpSpring. */}
         <Script
-          src="https://api.site2crm.io/api/public/forms/widget.js"
-          data-form-key="283735460edd66c996e8"
+          src="https://api.site2crm.io/api/public/chat-widget/widget.js"
+          data-widget-key="wgt_efIAQyom6ZvR6LFLN27sKA"
           strategy="afterInteractive"
         />
         <OrganizationSchema />
