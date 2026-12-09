@@ -280,7 +280,7 @@ export const articles: Article[] = [
   },
   {
     slug: "small-business-marketing-resources",
-    publishedISO: "2026-11-30",
+    publishedISO: "2026-11-24",
     category: "Marketing Strategy",
     title: "Small Business Marketing: Resources to Outlaws the Ordinary",
     excerpt: "Most small business marketing resources fail because they're sold as system replacements instead of intelligence layers. This guide breaks down the Intelligence, Strategy and Execution framework for evaluating any marketing resource, plus the specific tools worth paying for and how to manage credit-based spend so it actually produces pipeline.",
@@ -536,7 +536,7 @@ export const articles: Article[] = [
   },
   {
     slug: "brand-alignment-across-platforms",
-    publishedISO: "2026-11-20",
+    publishedISO: "2026-11-30",
     category: "Brand Consistency",
     title: "The Ultimate Guide to Achieving Brand Alignment Across All Platforms",
     excerpt: "Brand alignment is the strategic synchronization of your mission, visual identity and messaging across every channel a customer touches - website, social, email, sales and client reporting. It works when a buyer gets the same feeling from a LinkedIn post as from a sales call.",
@@ -652,7 +652,7 @@ export const articles: Article[] = [
   },
   {
     slug: "why-brand-consistency-is-the-bedrock-of-business-success",
-    publishedISO: "2026-11-21",
+    publishedISO: "2026-11-29",
     category: "Brand Consistency",
     title: "Brand Consistency: The Secret to Long-Term Business Success",
     excerpt: "Brand consistency is the discipline of showing up the same way, visually, verbally and experientially, across every channel a buyer touches. It matters because recognition compounds. When a prospect sees the same identity in an ad, a website, an email and a sales call, trust forms faster and the sales cycle shortens.",
@@ -755,7 +755,7 @@ export const articles: Article[] = [
   },
   {
     slug: "marketing-vs-brand-management",
-    publishedISO: "2026-11-22",
+    publishedISO: "2026-11-28",
     category: "Brand Strategy",
     title: "Marketing vs. Brand Management: Key Differences for Growth",
     excerpt: "Marketing and brand management are not the same discipline. Brand management defines who you are: positioning, identity, consistency and equity. Marketing takes that identity to market through campaigns, lead generation and conversion. Brand management is the intelligence layer; marketing is the execution layer.",
@@ -880,7 +880,7 @@ export const articles: Article[] = [
   },
   {
     slug: "when-to-rebrand-a-company",
-    publishedISO: "2026-11-23",
+    publishedISO: "2026-11-27",
     category: "Brand Strategy",
     title: "When to Rebrand a Company: 9 Signs It's Time",
     excerpt: "Rebrand when your public identity no longer matches your business reality. The clearest signals are a brand that looks interchangeable with competitors, a website that loses deals instead of closing them, a team that can't explain what you do in one sentence, and a merger or market shift that outgrew your old positioning.",
@@ -1023,7 +1023,7 @@ export const articles: Article[] = [
   },
   {
     slug: "rebranding-process",
-    publishedISO: "2026-11-24",
+    publishedISO: "2026-11-26",
     category: "Brand Strategy",
     title: "The Rebranding Process: Step-by-Step",
     excerpt: "Most companies treat a rebrand like a fresh coat of paint — a new blue, a tweaked font, hope the market notices. This guide walks the four-phase rebranding process that actually changes how the market sees you: Intelligence, Strategy, Execution and the governance that keeps it from drifting back to ordinary.",
@@ -1187,7 +1187,7 @@ export const articles: Article[] = [
   },
   {
     slug: "ai-visibility-for-b2b-brands",
-    publishedISO: "2026-11-30",
+    publishedISO: "2026-11-20",
     category: "AI Visibility",
     title: "AI Visibility for B2B Brands: Getting Cited by AI Search",
     excerpt: "The blue links are disappearing, replaced by one synthesized AI answer. This guide covers the Intelligence, Strategy and Execution framework for earning a citation in that answer — entity authority, citable content structure, and the social sentiment signals AI models actually weigh — instead of chasing algorithm updates that no longer move the needle.",
@@ -1324,7 +1324,7 @@ export const articles: Article[] = [
   },
   {
     slug: "rebranding-cost",
-    publishedISO: "2026-11-29",
+    publishedISO: "2026-11-21",
     category: "Brand Strategy",
     title: "How Much Does a Rebrand Cost?",
     excerpt: "Every rebrand quote looks different because scope, not logo files, sets the price. Here's what actually drives rebranding cost: the three pillars agencies bill for, the market brackets by tier, and the rollout costs most budgets forget to include.",
@@ -1471,7 +1471,7 @@ export const articles: Article[] = [
   },
   {
     slug: "go-to-market-vs-marketing-strategy",
-    publishedISO: "2026-11-28",
+    publishedISO: "2026-11-22",
     category: "GTM Strategy",
     title: "Go-to-Market Strategy vs Marketing Strategy",
     excerpt: "Teams that blur go-to-market strategy and marketing strategy either run marketing as a string of disconnected launches, or build a GTM plan with no underlying intelligence and wonder why the messaging lands flat. This post breaks down what each one actually is, who owns it, when you need which, and how Brand Iron's Intelligence, Strategy and Execution framework carries both.",
@@ -1592,7 +1592,7 @@ export const articles: Article[] = [
   },
   {
     slug: "benefits-of-a-rebranding-agency",
-    publishedISO: "2026-11-27",
+    publishedISO: "2026-11-23",
     category: "Brand Strategy",
     title: "How a Rebranding Agency Transforms Your Business",
     excerpt: "Most rebrands fail for the same reason: they start with a new logo instead of new intelligence. Here's the Intelligence, Strategy and Execution framework a rebranding agency actually runs through, and why the order determines whether you get a distinct brand or just a different-looking version of the same one.",
