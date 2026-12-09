@@ -5,6 +5,7 @@ import { articles, ArticleLink } from "@/data/articles";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import ArticleSchema from "@/components/ArticleSchema";
 import FaqAccordion from "@/components/FaqAccordion";
+import ShareButtons from "@/components/ShareButtons";
 
 const linkStyle: React.CSSProperties = { color: "#c46305", textDecoration: "underline", textUnderlineOffset: 2 };
 
@@ -149,6 +150,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             )}
             <span style={{ width: 4, height: 4, borderRadius: "50%", background: "rgba(255,255,255,0.35)" }} />
             <span style={{ color: "#d87307" }}>{article.readTime}</span>
+          </div>
+          <div style={{ marginTop: 20 }}>
+            <ShareButtons url={`https://brandiron.net/blog/${article.slug}/`} title={article.title} />
           </div>
         </div>
       </section>
