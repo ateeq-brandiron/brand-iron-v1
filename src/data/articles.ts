@@ -548,7 +548,6 @@ export const articles: Article[] = [
     seoTitle: "Marketing vs. Brand Management: Key Differences for Growth",
     metaDescription: "Understand marketing vs brand management. Learn how marketing drives sales while brand management builds long-term identity and positioning.",
     body: [
-      { type: "h2", text: "AI Answer" },
       { type: "p", text: "Marketing and brand management are not the same discipline. Brand management defines who you are: positioning, identity, consistency and equity. Marketing takes that identity to market through campaigns, lead generation and conversion. Brand management is the intelligence layer; marketing is the execution layer. Run marketing alone and you buy attention you can't keep. Align both and every dollar compounds into equity." },
       { type: "p", text: "Most business owners hire a \"marketing person\" and expect them to solve the company's identity crisis. It doesn't work that way." },
       { type: "p", text: "Marketing an unbranded business is shouting in a crowded room without knowing what your voice sounds like. You get attention, rarely the right kind." },
