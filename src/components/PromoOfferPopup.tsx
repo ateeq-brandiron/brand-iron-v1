@@ -12,7 +12,7 @@ import { labelStyle, inputStyle, modalCloseButtonStyle } from "./modalFormStyles
 // flow, so it doesn't compete with a dedicated form.
 const OFFER_END = new Date("2027-01-01T00:00:00");
 const DISMISSED_KEY = "bi-promo-25-dismissed";
-const SUPPRESSED_ROUTES = ["/growth-review/", "/contact/"];
+const SUPPRESSED_ROUTES = ["/growth-review/", "/ai-visibility-audit/", "/contact/"];
 const SHOW_DELAY_MS = 12000;
 
 export default function PromoOfferPopup() {

@@ -1,0 +1,184 @@
+"use client";
+import { useState } from "react";
+import Link from "next/link";
+import { labelStyle, inputStyle, selectStyle, optionStyle, fieldPairGrid } from "./modalFormStyles";
+
+export default function AuditForm({ onClose }: { onClose?: () => void }) {
+  const [step, setStep] = useState(1); // 1 = form, 2 = thank you
+  const [form, setForm] = useState({
+    name: "", email: "", phone: "",
+    website: "", company: "", monthlyVisitors: "", currentSeo: "", goal: "",
+  });
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+
+  const set = (k: string, v: string) => setForm(f => ({ ...f, [k]: v }));
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError("");
+    setSubmitting(true);
+
+    const message = [
+      `Website: ${form.website}`,
+      form.monthlyVisitors && `Estimated Monthly Visitors: ${form.monthlyVisitors}`,
+      form.currentSeo && `Current SEO / AI Visibility Situation: ${form.currentSeo}`,
+      form.goal && `Primary Goal: ${form.goal}`,
+    ].filter(Boolean).join("\n");
+
+    const result = await fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: form.name,
+        email: form.email,
+        company: form.company,
+        phone: form.phone,
+        interest: "AI Visibility Audit (SEO/AEO)",
+        formId: "ai_visibility_audit",
+        message,
+      }),
+    }).then(res => res.json()).catch(() => null);
+
+    setSubmitting(false);
+    if (result?.success) {
+      setStep(2);
+    } else {
+      setError(result?.error || "Something went wrong sending your request. Please try again or email us directly.");
+    }
+  }
+
+  if (step === 2) {
+    return (
+      <div style={{ textAlign: "center", padding: "20px 0 10px" }}>
+        <div style={{ width: 64, height: 64, borderRadius: "50%", background: "rgba(216,115,7,0.15)", border: "2px solid #d87307", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 24px" }}>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <path d="M20 6L9 17l-5-5" stroke="#d87307" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </div>
+        <h2 style={{ fontFamily: "var(--font-burford-black), sans-serif", fontSize: 28, fontWeight: 400, textTransform: "uppercase", letterSpacing: "0.06em", color: "#FFFFFF", marginBottom: 12 }}>
+          You&apos;re On The List!
+        </h2>
+        <p style={{ fontFamily: "var(--font-montserrat), sans-serif", fontSize: 15, color: "rgba(255,255,255,0.75)", lineHeight: 1.75, maxWidth: 420, margin: "0 auto 32px" }}>
+          We&apos;ll review <strong style={{ color: "#d87307" }}>{form.website || "your site"}</strong> and send your free AI Visibility & SEO health summary within 1–2 business days.
+        </p>
+        {onClose ? (
+          <button onClick={onClose} style={{
+            padding: "14px 40px", background: "transparent",
+            border: "2px solid #d87307", borderRadius: 8, color: "#d87307",
+            fontFamily: "var(--font-montserrat), sans-serif", fontSize: 13, fontWeight: 700,
+            letterSpacing: "0.12em", textTransform: "uppercase", cursor: "pointer",
+          }}>Close</button>
+        ) : (
+          <Link href="/" style={{
+            display: "inline-block", padding: "14px 40px", background: "transparent",
+            border: "2px solid #d87307", borderRadius: 8, color: "#d87307",
+            fontFamily: "var(--font-montserrat), sans-serif", fontSize: 13, fontWeight: 700,
+            letterSpacing: "0.12em", textTransform: "uppercase", textDecoration: "none",
+          }}>Return to Home →</Link>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <p style={{ fontFamily: "var(--font-montserrat), sans-serif", fontSize: 11, fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase", color: "#d87307", marginBottom: 10 }}>
+        Free Audit, No Obligation
+      </p>
+      <h2 style={{ fontFamily: "var(--font-burford-black), sans-serif", fontSize: "clamp(22px, 3vw, 32px)", fontWeight: 400, textTransform: "uppercase", letterSpacing: "0.04em", color: "#FFFFFF", lineHeight: 1.15, marginBottom: 8 }}>
+        Get Your Free SEO &amp; AI Visibility Audit
+      </h2>
+      <p style={{ fontFamily: "var(--font-montserrat), sans-serif", fontSize: 14, color: "rgba(255,255,255,0.65)", lineHeight: 1.7, marginBottom: 28, maxWidth: 520 }}>
+        We&apos;ll review your site&apos;s health across search engines and AI platforms, and send you a plain-English summary of what&apos;s working, what isn&apos;t, and where the quick wins are.
+      </p>
+
+      <form onSubmit={handleSubmit}>
+        <p style={{ fontFamily: "var(--font-montserrat), sans-serif", fontSize: 11, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "rgba(255,255,255,0.4)", marginBottom: 12 }}>
+          Contact Information
+        </p>
+
+        <div style={fieldPairGrid}>
+          <div>
+            <label style={labelStyle}>Full Name *</label>
+            <input required value={form.name} onChange={e => set("name", e.target.value)} style={inputStyle} placeholder="Your name" />
+          </div>
+          <div>
+            <label style={labelStyle}>Company</label>
+            <input value={form.company} onChange={e => set("company", e.target.value)} style={inputStyle} placeholder="Company" />
+          </div>
+        </div>
+
+        <div style={fieldPairGrid}>
+          <div>
+            <label style={labelStyle}>Email Address *</label>
+            <input required type="email" value={form.email} onChange={e => set("email", e.target.value)} style={inputStyle} placeholder="you@company.com" />
+          </div>
+          <div>
+            <label style={labelStyle}>Phone Number</label>
+            <input type="tel" value={form.phone} onChange={e => set("phone", e.target.value)} style={inputStyle} placeholder="(000) 000-0000" />
+          </div>
+        </div>
+
+        <div style={{ marginBottom: 20 }}>
+          <label style={labelStyle}>Website URL *</label>
+          <input required value={form.website} onChange={e => set("website", e.target.value)} style={inputStyle} placeholder="https://yoursite.com" />
+        </div>
+
+        {/* Monthly visitors */}
+        <div style={{ marginBottom: 14 }}>
+          <label style={labelStyle}>Estimated Monthly Website Visitors</label>
+          <select value={form.monthlyVisitors} onChange={e => set("monthlyVisitors", e.target.value)} style={selectStyle}>
+            <option value="" style={optionStyle}>Select range…</option>
+            <option style={optionStyle}>Under 500</option>
+            <option style={optionStyle}>500 – 2,000</option>
+            <option style={optionStyle}>2,000 – 10,000</option>
+            <option style={optionStyle}>10,000 – 50,000</option>
+            <option style={optionStyle}>50,000+</option>
+            <option style={optionStyle}>Not sure</option>
+          </select>
+        </div>
+
+        {/* Current SEO */}
+        <div style={{ marginBottom: 14 }}>
+          <label style={labelStyle}>Current SEO / AI Visibility Situation</label>
+          <select value={form.currentSeo} onChange={e => set("currentSeo", e.target.value)} style={selectStyle}>
+            <option value="" style={optionStyle}>Select one…</option>
+            <option style={optionStyle}>No SEO work done yet</option>
+            <option style={optionStyle}>Some SEO, but not consistent</option>
+            <option style={optionStyle}>Active SEO program in place</option>
+            <option style={optionStyle}>Had SEO before, lapsed</option>
+            <option style={optionStyle}>Not sure where we stand</option>
+          </select>
+        </div>
+
+        {/* Goal */}
+        <div style={{ marginBottom: 28 }}>
+          <label style={labelStyle}>Primary Goal</label>
+          <select value={form.goal} onChange={e => set("goal", e.target.value)} style={selectStyle}>
+            <option value="" style={optionStyle}>Select one…</option>
+            <option style={optionStyle}>Rank higher on Google</option>
+            <option style={optionStyle}>Show up in ChatGPT / AI answers</option>
+            <option style={optionStyle}>More qualified organic traffic</option>
+            <option style={optionStyle}>Understand my current visibility gaps</option>
+            <option style={optionStyle}>All of the above</option>
+          </select>
+        </div>
+
+        {error && (
+          <p style={{ fontFamily: "var(--font-montserrat), sans-serif", fontSize: 13, color: "#ff8a80", lineHeight: 1.5, marginBottom: 14 }}>{error}</p>
+        )}
+        <button type="submit" disabled={submitting} style={{
+          width: "100%", padding: "17px 32px",
+          background: submitting ? "rgba(216,115,7,0.50)" : "#d87307",
+          color: "#FFFFFF", border: "none", borderRadius: 8,
+          fontFamily: "var(--font-montserrat), sans-serif", fontSize: 14, fontWeight: 700,
+          letterSpacing: "0.12em", textTransform: "uppercase", cursor: submitting ? "default" : "pointer",
+          transition: "background 0.2s",
+        }}>
+          {submitting ? "Submitting…" : "Send Me My Free Audit →"}
+        </button>
+      </form>
+    </>
+  );
+}

@@ -8,7 +8,7 @@ import { usePathname } from "next/navigation";
 // trailingSlash:true convention (see next.config.ts) - "/growth-review/",
 // not "/growth-review". Without the slash this never matches, and the
 // global nav renders on top of the page's own standalone logo/header.
-const STANDALONE_ROUTES = ["/growth-review/"];
+const STANDALONE_ROUTES = ["/growth-review/", "/ai-visibility-audit/"];
 
 const servicesMenu = [
   { label: "Brand Strategy", href: "/services/brand-strategy/" },

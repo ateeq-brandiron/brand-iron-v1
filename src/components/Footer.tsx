@@ -3,7 +3,11 @@ import Link from "next/link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 
-const STANDALONE_ROUTES = ["/growth-review"];
+// Matched against next/navigation's usePathname(), which reflects the
+// trailingSlash:true convention (see next.config.ts) - "/growth-review/",
+// not "/growth-review". Without the slash this never matches, so the
+// footer was rendering on top of these standalone pages' own layout.
+const STANDALONE_ROUTES = ["/growth-review/", "/ai-visibility-audit/"];
 
 const navLinks = [
   ["Services", "/services/"],
