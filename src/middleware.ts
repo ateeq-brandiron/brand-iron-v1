@@ -64,6 +64,7 @@ const LEGACY_REDIRECTS: { pattern: RegExp; destination: string }[] = [
   // Direct content matches; 1:1 redirects to recover the lost ranking equity.
   { pattern: /^\/how-a-rebranding-agency-transforms-your-business\/?$/, destination: "/blog/rebranding-agency-transforms-your-business/" },
   { pattern: /^\/essential-brand-guidelines-guide\/?$/, destination: "/blog/brand-guidelines/" },
+  { pattern: /^\/branding-and-marketing-trends\/?$/, destination: "/blog/branding-and-marketing-trends/" },
   // Slug renames to match the content team's "Recommended Blog URL" column
   // in the Content Plan sheet (BrandIron Content Workbook) - these posts
   // were already live and indexed under the old slugs, so they redirect
