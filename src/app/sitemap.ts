@@ -39,9 +39,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority,
   }));
 
+  // Real per-post dates instead of a shared build-time stamp, so Google can
+  // actually tell which posts changed and when, rather than every one of
+  // these routes looking identically "modified" on every single build.
   const articleRoutes = articles.map(article => ({
     url: `${BASE_URL}/blog/${article.slug}/`,
-    lastModified: now,
+    lastModified: new Date(article.publishedISO),
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
