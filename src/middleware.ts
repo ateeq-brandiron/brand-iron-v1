@@ -65,6 +65,11 @@ const LEGACY_REDIRECTS: { pattern: RegExp; destination: string }[] = [
   { pattern: /^\/how-a-rebranding-agency-transforms-your-business\/?$/, destination: "/blog/rebranding-agency-transforms-your-business/" },
   { pattern: /^\/essential-brand-guidelines-guide\/?$/, destination: "/blog/brand-guidelines/" },
   { pattern: /^\/branding-and-marketing-trends\/?$/, destination: "/blog/branding-and-marketing-trends/" },
+  // 4 legacy URLs flagged as still missing in Alberto's Dec 2026 re-audit.
+  { pattern: /^\/top-trends-branding-marketing\/?$/, destination: "/blog/branding-and-marketing-trends/" },
+  { pattern: /^\/the-ultimate-guide-to-achieving-brand-alignment-across-all-platforms\/?$/, destination: "/blog/brand-alignment-across-platforms/" },
+  { pattern: /^\/step-by-step-guide-developing-strong-brand-identity\/?$/, destination: "/blog/how-to-build-a-brand-identity/" },
+  { pattern: /^\/e-commerce-branding-strategies-how-to-build-a-memorable-online-brand-that-converts\/?$/, destination: "/services/brand-strategy/" },
   // Slug renames to match the content team's "Recommended Blog URL" column
   // in the Content Plan sheet (BrandIron Content Workbook) - these posts
   // were already live and indexed under the old slugs, so they redirect
