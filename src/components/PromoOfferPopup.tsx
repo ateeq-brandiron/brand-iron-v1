@@ -4,16 +4,23 @@ import { usePathname } from "next/navigation";
 import { useEscapeClose } from "./useEscapeClose";
 import { labelStyle, inputStyle, modalCloseButtonStyle } from "./modalFormStyles";
 
-// Site-wide year-end "25% off any service" lead-capture pop-up (Dec 2026
-// marketing-performance review: inbound was converting at zero, so this
-// exists to intercept traffic directly instead of waiting on organic
-// form fills). Hard-stops after OFFER_END so it never lingers past the
-// promotion. Suppressed on routes that already are their own lead-capture
-// flow, so it doesn't compete with a dedicated form.
-const OFFER_END = new Date("2027-01-01T00:00:00");
+// Site-wide "Holiday Present" lead-capture pop-up - 25% off Brand Iron
+// Premium, per the Dec 8 weekly review (renamed/rescoped from the earlier
+// "any service" framing once the team settled on a single Premium-only
+// offer running mid-Dec through Jan 15). Hard-stops after OFFER_END so it
+// never lingers past the promotion. Suppressed on routes that already are
+// their own lead-capture flow, so it doesn't compete with a dedicated form.
+const OFFER_END = new Date("2027-01-16T00:00:00");
 const DISMISSED_KEY = "bi-promo-25-dismissed";
 const SUPPRESSED_ROUTES = ["/growth-review/", "/ai-visibility-audit/", "/contact/"];
 const SHOW_DELAY_MS = 12000;
+// Guards against exit-intent firing within the first few seconds of a page
+// load - a visitor's cursor often passes near the top of the viewport while
+// reaching for the URL bar right after a page loads, which made the popup
+// feel like it fired "instantly" sometimes and only at the full 12s other
+// times. This keeps the behavior consistent: never before this, then
+// whichever of the timer or exit-intent comes first.
+const MIN_EXIT_INTENT_DELAY_MS = 4000;
 
 export default function PromoOfferPopup() {
   const pathname = usePathname();
@@ -36,6 +43,7 @@ export default function PromoOfferPopup() {
     if (dismissed) return;
 
     let shown = false;
+    let exitIntentArmed = false;
     const show = () => {
       if (shown) return;
       shown = true;
@@ -43,16 +51,18 @@ export default function PromoOfferPopup() {
     };
 
     const timer = window.setTimeout(show, SHOW_DELAY_MS);
+    const armTimer = window.setTimeout(() => { exitIntentArmed = true; }, MIN_EXIT_INTENT_DELAY_MS);
 
     // Exit-intent: mouse leaving toward the top of the viewport (desktop only -
     // the timer above is what actually reaches mobile visitors).
     const onMouseOut = (e: MouseEvent) => {
-      if (e.clientY <= 0) show();
+      if (exitIntentArmed && e.clientY <= 0) show();
     };
     document.addEventListener("mouseout", onMouseOut);
 
     return () => {
       window.clearTimeout(timer);
+      window.clearTimeout(armTimer);
       document.removeEventListener("mouseout", onMouseOut);
     };
   }, [suppressed]);
@@ -77,7 +87,7 @@ export default function PromoOfferPopup() {
       body: JSON.stringify({
         name,
         email,
-        interest: "Year-End 25% Off Promo",
+        interest: "Holiday Present - 25% Off Brand Iron Premium",
         formId: "promo_25_off",
       }),
     }).then(res => res.json()).catch(() => null);
@@ -122,13 +132,13 @@ export default function PromoOfferPopup() {
           {step === 1 ? (
             <>
               <p style={{ fontFamily: "var(--font-montserrat), sans-serif", fontSize: 11, fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase", color: "#d87307", marginBottom: 10 }}>
-                Year-End Offer
+                Holiday Offer · Ends January 15
               </p>
               <h2 style={{ fontFamily: "var(--font-burford-black), sans-serif", fontSize: "clamp(26px, 4vw, 36px)", fontWeight: 400, textTransform: "uppercase", letterSpacing: "0.04em", color: "#FFFFFF", lineHeight: 1.1, marginBottom: 10 }}>
-                25% Off Any Service
+                25% Off Brand Iron Premium
               </h2>
               <p style={{ fontFamily: "var(--font-montserrat), sans-serif", fontSize: 14, color: "rgba(255,255,255,0.65)", lineHeight: 1.7, marginBottom: 26 }}>
-                Lock in 25% off brand strategy, website, GTM, or revenue engineering work booked before December 31. Drop your info below and we&apos;ll send your code and next steps.
+                Lock in 25% off Brand Iron Premium, our flagship brand strategy, website, and GTM engagement, booked before January 15. Drop your info below and we&apos;ll send your code and next steps.
               </p>
 
               <form onSubmit={handleSubmit} style={{ textAlign: "left" }}>

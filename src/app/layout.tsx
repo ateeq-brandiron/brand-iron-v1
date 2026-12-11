@@ -113,8 +113,7 @@ export default function RootLayout({
         <OrganizationSchema />
         <WebSiteSchema />
         <ChunkErrorRecovery />
-        {/* PromoOfferPopup disabled site-wide per request - re-add this tag to turn it
-            back on once the team's unified rollout plan for the 25% off campaign lands. */}
+        <PromoOfferPopup />
         <Navbar />
         {children}
         <Footer />
