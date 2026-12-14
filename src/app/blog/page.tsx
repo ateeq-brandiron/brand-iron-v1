@@ -312,8 +312,8 @@ export default function InsightsPage() {
               >
                 <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, background: "linear-gradient(to right, #d87307, rgba(216,115,7,0.2))" }} />
                 <ArticleMeta date={date} isGuide={isGuide} />
-                <h3 className="article-title" style={{ fontFamily: "var(--font-burford-black), sans-serif", fontSize: 16, fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.02em", color: "#1a1a1a", textDecoration: "underline", textUnderlineOffset: 3, marginBottom: 12, lineHeight: 1.35, transition: "color 0.2s" }}>{title}</h3>
-                <p style={{ fontSize: 13.5, lineHeight: 1.7, color: "#666", marginBottom: 20, flex: 1 }}>{excerpt}</p>
+                <h3 className="article-title" style={{ fontFamily: "var(--font-burford-black), sans-serif", fontSize: 16, fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.02em", color: "#1a1a1a", textDecoration: "underline", textUnderlineOffset: 3, marginBottom: 12, lineHeight: 1.35, transition: "color 0.2s", display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden", minHeight: "calc(1.35em * 3)" }}>{title}</h3>
+                <p style={{ fontSize: 13.5, lineHeight: 1.7, color: "#666", marginBottom: 20, flex: 1, display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden", minHeight: "calc(1.7em * 3)" }}>{excerpt}</p>
                 <ArticlePills category={category} readTime={readTime} />
               </Link>
             ))}
