@@ -305,15 +305,15 @@ export default function InsightsPage() {
                 className={`article-card reveal${articlesViewInView ? " visible" : ""}`}
                 style={{
                   position: "relative", background: "#F9F8F6", border: "1px solid #EEEBE7",
-                  borderRadius: 10, padding: "28px 24px", display: !showAllArticles && i >= INITIAL_LIMIT ? "none" : "flex", flexDirection: "column",
+                  borderRadius: 14, padding: "32px 28px", display: !showAllArticles && i >= INITIAL_LIMIT ? "none" : "flex", flexDirection: "column",
                   overflow: "hidden", transitionDelay: `${(i % 6) * 0.06}s`, textDecoration: "none",
                   transition: "transform 0.25s, box-shadow 0.25s, border-color 0.25s",
                 }}
               >
-                <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, background: "linear-gradient(to right, #d87307, rgba(216,115,7,0.2))" }} />
+                <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 3, background: "linear-gradient(to right, #d87307, rgba(216,115,7,0.3))" }} />
                 <ArticleMeta date={date} isGuide={isGuide} />
-                <h3 className="article-title" style={{ fontFamily: "var(--font-burford-black), sans-serif", fontSize: 16, fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.02em", color: "#1a1a1a", textDecoration: "underline", textUnderlineOffset: 3, marginBottom: 12, lineHeight: 1.35, transition: "color 0.2s", display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden", minHeight: "calc(1.35em * 3)" }}>{title}</h3>
-                <p style={{ fontSize: 13.5, lineHeight: 1.7, color: "#666", marginBottom: 20, flex: 1, display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden", minHeight: "calc(1.7em * 3)" }}>{excerpt}</p>
+                <h3 className="article-title" style={{ fontFamily: "var(--font-burford-black), sans-serif", fontSize: 17, fontWeight: 900, textTransform: "uppercase", letterSpacing: "0.02em", color: "#1a1a1a", textDecoration: "underline", textUnderlineOffset: 3, marginBottom: 14, lineHeight: 1.35, transition: "color 0.2s", display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden", minHeight: "calc(1.35em * 3)" }}>{title}</h3>
+                <p style={{ fontSize: 14.5, lineHeight: 1.75, color: "#666", marginBottom: 22, flex: 1, display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden", minHeight: "calc(1.75em * 3)" }}>{excerpt}</p>
                 <ArticlePills category={category} readTime={readTime} />
               </Link>
             ))}
