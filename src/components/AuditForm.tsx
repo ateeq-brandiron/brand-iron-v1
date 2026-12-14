@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { labelStyle, inputStyle, selectStyle, optionStyle, fieldPairGrid } from "./modalFormStyles";
+import { getAttribution } from "@/lib/attribution";
 
 export default function AuditForm({ onClose }: { onClose?: () => void }) {
   const [step, setStep] = useState(1); // 1 = form, 2 = thank you
@@ -37,6 +38,7 @@ export default function AuditForm({ onClose }: { onClose?: () => void }) {
         interest: "AI Visibility Audit (SEO/AEO)",
         formId: "ai_visibility_audit",
         message,
+        ...getAttribution(),
       }),
     }).then(res => res.json()).catch(() => null);
 

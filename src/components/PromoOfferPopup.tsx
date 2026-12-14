@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useEscapeClose } from "./useEscapeClose";
 import { labelStyle, inputStyle, modalCloseButtonStyle } from "./modalFormStyles";
+import { getAttribution } from "@/lib/attribution";
 
 // Site-wide "Holiday Present" lead-capture pop-up - 25% off Brand Iron
 // Premium, per the Dec 8 weekly review (renamed/rescoped from the earlier
@@ -90,6 +91,7 @@ export default function PromoOfferPopup() {
         email,
         interest: "Holiday Present - 25% Off Brand Iron Premium",
         formId: "promo_25_off",
+        ...getAttribution(),
       }),
     }).then(res => res.json()).catch(() => null);
 

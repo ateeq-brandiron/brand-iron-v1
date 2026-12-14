@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
+import { getAttribution } from "@/lib/attribution";
 
 // Matched against next/navigation's usePathname(), which reflects the
 // trailingSlash:true convention (see next.config.ts) - "/growth-review/",
@@ -44,7 +45,7 @@ export default function Footer() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, formId: "newsletter" }),
+        body: JSON.stringify({ email, formId: "newsletter", ...getAttribution() }),
       });
       const data = await res.json().catch(() => null);
       if (data?.success) {

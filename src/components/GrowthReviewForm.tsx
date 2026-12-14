@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { labelStyle, inputStyle, selectStyle, optionStyle, fieldPairGrid } from "./modalFormStyles";
+import { getAttribution } from "@/lib/attribution";
 
 export default function GrowthReviewForm({ onClose }: { onClose?: () => void }) {
   const [step, setStep] = useState(1); // 1 = form, 2 = thank you
@@ -32,6 +33,7 @@ export default function GrowthReviewForm({ onClose }: { onClose?: () => void }) 
         interest: "GTM Growth Review",
         formId: "gtm_growth_review",
         message,
+        ...getAttribution(),
       }),
     }).then(res => res.json()).catch(() => null);
 

@@ -9,7 +9,10 @@ export async function POST(request: Request) {
       { status: 400 }
     );
   }
-  const { name, email, company, phone, size, interest, investment, timeline, message, formId } = body;
+  const {
+    name, email, company, phone, size, interest, investment, timeline, message, formId,
+    utmSource, utmMedium, utmCampaign, utmTerm, utmContent, referrer, landingPage,
+  } = body;
 
   // Name and email are the only fields this route truly requires - name a
   // missing field explicitly rather than a generic "invalid form" message,
@@ -83,9 +86,21 @@ export async function POST(request: Request) {
   // Company size, interest, investment range, and timeline aren't standard
   // SharpSpring lead fields - until real custom-field system names are
   // supplied from the account (Setup > Edit Fields), fold them into the
-  // description field so nothing gets silently dropped.
+  // description field so nothing gets silently dropped. Attribution (where
+  // the lead actually came from) is listed first so it doesn't require
+  // scrolling to find - SharpSpring's own "Campaign" column only populates
+  // from its on-page tracking script, which isn't installed on this site,
+  // so this first-touch UTM/referrer/landing-page data is the only record
+  // of lead source until that script is added.
   const description = [
     `Source Form: ${formLabel}`,
+    landingPage && `Landing Page: ${landingPage}`,
+    referrer && `Referrer: ${referrer}`,
+    utmSource && `UTM Source: ${utmSource}`,
+    utmMedium && `UTM Medium: ${utmMedium}`,
+    utmCampaign && `UTM Campaign: ${utmCampaign}`,
+    utmTerm && `UTM Term: ${utmTerm}`,
+    utmContent && `UTM Content: ${utmContent}`,
     company && `Company: ${company}`,
     size && `Company Size: ${size}`,
     interest && `Interested In: ${interest}`,

@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
+import { getAttribution } from "@/lib/attribution";
 
 function useInView(threshold = 0.15) {
   const ref = useRef<HTMLDivElement>(null);
@@ -100,7 +101,7 @@ export default function ContactPage() {
     const result = await fetch("/api/contact", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...form, formId: "general_inquiry" }),
+      body: JSON.stringify({ ...form, formId: "general_inquiry", ...getAttribution() }),
     }).then(res => res.json()).catch(() => null);
 
     setSubmitting(false);

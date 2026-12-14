@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useEscapeClose } from "./useEscapeClose";
 import { labelStyle, inputStyle, selectStyle, optionStyle, fieldPairGrid, checkboxGrid, checkboxLabelStyle, checkboxInputStyle, modalCloseButtonStyle } from "./modalFormStyles";
+import { getAttribution } from "@/lib/attribution";
 
 const SOLUTION_OPTIONS = [
   "Brand Foundation",
@@ -53,6 +54,7 @@ export default function BrandingProposalModal({ onClose }: { onClose: () => void
         interest: form.solution,
         message,
         formId: "branding_proposal",
+        ...getAttribution(),
       }),
     }).then(res => res.json()).catch(() => null);
 

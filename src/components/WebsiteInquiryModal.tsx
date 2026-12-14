@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useEscapeClose } from "./useEscapeClose";
 import { labelStyle, inputStyle, selectStyle, optionStyle, fieldPairGrid, checkboxGrid, checkboxLabelStyle, checkboxInputStyle, modalCloseButtonStyle } from "./modalFormStyles";
+import { getAttribution } from "@/lib/attribution";
 
 const HELP_OPTIONS = [
   "Prepare a Custom Website Proposal",
@@ -59,6 +60,7 @@ export default function WebsiteInquiryModal({ onClose }: { onClose: () => void }
         interest: form.helpWith,
         message,
         formId: "website_inquiry",
+        ...getAttribution(),
       }),
     }).then(res => res.json()).catch(() => null);
 

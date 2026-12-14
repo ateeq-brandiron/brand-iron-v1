@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useEscapeClose } from "./useEscapeClose";
 import { labelStyle, inputStyle, selectStyle, optionStyle, fieldPairGrid, modalCloseButtonStyle } from "./modalFormStyles";
+import { getAttribution } from "@/lib/attribution";
 
 export default function RevenueStrategistModal({ onClose }: { onClose: () => void }) {
   useEscapeClose(onClose);
@@ -33,6 +34,7 @@ export default function RevenueStrategistModal({ onClose }: { onClose: () => voi
         interest: "Revenue Engineering Strategist Review",
         formId: "revenue_strategist_review",
         message,
+        ...getAttribution(),
       }),
     }).then(res => res.json()).catch(() => null);
 
