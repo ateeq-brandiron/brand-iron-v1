@@ -10,6 +10,10 @@ import { labelStyle, inputStyle, modalCloseButtonStyle } from "./modalFormStyles
 // offer running mid-Dec through Jan 15). Hard-stops after OFFER_END so it
 // never lingers past the promotion. Suppressed on routes that already are
 // their own lead-capture flow, so it doesn't compete with a dedicated form.
+// Shows again on every visit if just closed (per Dec 2026 team discussion -
+// someone who dismisses it without redeeming should still see it next time
+// they're back). DISMISSED_KEY only gets set once the form is actually
+// submitted, so it stops nagging people who already claimed the offer.
 const OFFER_END = new Date("2027-01-16T00:00:00");
 const DISMISSED_KEY = "bi-promo-25-dismissed";
 const SUPPRESSED_ROUTES = ["/growth-review/", "/ai-visibility-audit/", "/contact/"];
@@ -69,9 +73,6 @@ export default function PromoOfferPopup() {
 
   function dismiss() {
     setOpen(false);
-    try {
-      localStorage.setItem(DISMISSED_KEY, "1");
-    } catch {}
   }
 
   useEscapeClose(dismiss);
