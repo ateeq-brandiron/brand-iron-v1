@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-const TITLE = "Conversion-Focused Website Development | Brand Iron";
-const DESCRIPTION = "Get a strategic, responsive, SEO-ready website designed to strengthen credibility, improve AI visibility, and generate more qualified leads.";
+const TITLE = "B2B Website Development in Denver | Brand Iron";
+const DESCRIPTION = "AI-ready, conversion-focused B2B websites designed and built by Brand Iron in Denver.";
 const URL = "https://brandiron.net/services/website-development/";
 const SOCIAL_IMAGE = "/images/shared/shared-footer-logo.jpeg";
 

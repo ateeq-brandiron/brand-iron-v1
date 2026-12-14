@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-const TITLE = "AI Visibility, AEO & GEO Services | Brand Iron";
-const DESCRIPTION = "Improve your visibility across Google, ChatGPT, Gemini, Claude, and Perplexity with integrated SEO, AEO, GEO, content, and authority building.";
+const TITLE = "AI Visibility & AEO Services in Denver | Brand Iron";
+const DESCRIPTION = "Get cited in Google AI Overviews, AI Mode and ChatGPT. AEO and AI visibility services from Brand Iron, Denver.";
 const URL = "https://brandiron.net/services/ai-visibility/";
 const SOCIAL_IMAGE = "/images/shared/shared-footer-logo.jpeg";
 

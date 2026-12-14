@@ -259,7 +259,7 @@ export default function OutboundGrowthPage() {
               padding: "clamp(20px, 2.6vw, 32px)",
             }}>
               <p style={{ fontSize: "clamp(13px, 1.15vw, 15px)", lineHeight: 1.65, color: "rgba(255,255,255,0.85)" }}>
-                Brand Iron builds outbound growth systems that put your business in front of the right decision-makers: LinkedIn, email, SDR outreach, appointment setting, and sales enablement. No random prospecting. No spray-and-pray campaigns. No wasted motion. Just a smarter path from cold prospect to real sales conversation.
+                Brand Iron builds outbound growth systems that put your business in front of the right decision-makers: LinkedIn, email, SDR outreach, appointment setting, and sales enablement. No random prospecting. No spray-and-pray campaigns. No wasted motion. Just a smarter path from cold prospect to real sales conversation. Our outbound team is based in Denver and runs these programs for B2B companies across the country.
               </p>
             </div>
           </div>

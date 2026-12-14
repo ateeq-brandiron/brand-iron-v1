@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-const TITLE = "Capital Raise & Investor Outreach Services | Brand Iron";
-const DESCRIPTION = "Prepare for fundraising with an investor-ready pitch deck, compelling investment story, targeted investor research, and strategic outreach support.";
+const TITLE = "Capital Raise & Pitch Decks in Denver | Brand Iron";
+const DESCRIPTION = "Investor-ready pitch decks and capital raise strategy for founders in Denver and beyond.";
 const URL = "https://brandiron.net/services/capital-raise/";
 const SOCIAL_IMAGE = "/images/shared/shared-footer-logo.jpeg";
 

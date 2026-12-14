@@ -382,7 +382,7 @@ export default function BrandStrategyPage() {
             Strong branding starts by staking out who you serve, what sets you apart, why the market should believe you, and how the brand should support growth.
           </p>
           <p className={`reveal${s2ViewInView ? ' visible' : ''}`} style={{ fontSize: 16, lineHeight: 1.8, color: "#666", marginBottom: 16 }}>
-            Brand Iron builds branding as a business system, not a collection of creative assets.
+            Brand Iron builds branding as a business system, not a collection of creative assets. We&apos;re a Denver-based agency working with B2B brands across the country.
           </p>
           <p className={`reveal${s2ViewInView ? ' visible' : ''}`} style={{ fontSize: 16, lineHeight: 1.8, color: "#444", fontWeight: 600, marginBottom: 32 }}>
             The goal is a clear, credible market position built to hold its ground and scale.

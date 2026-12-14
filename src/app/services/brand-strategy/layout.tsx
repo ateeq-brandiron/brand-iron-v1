@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-const TITLE = "Brand Strategy & Rebranding Services | Brand Iron";
-const DESCRIPTION = "Clarify your positioning, messaging, and visual identity with a brand strategy built to earn trust and drive growth. Request a branding proposal.";
+const TITLE = "Brand Strategy Agency in Denver | Brand Iron";
+const DESCRIPTION = "Positioning, messaging and identity that drive B2B revenue. Brand strategy from Brand Iron in Denver.";
 const URL = "https://brandiron.net/services/brand-strategy/";
 const SOCIAL_IMAGE = "/images/shared/shared-footer-logo.jpeg";
 

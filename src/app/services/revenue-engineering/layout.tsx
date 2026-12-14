@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-const TITLE = "Revenue Engineering & RevOps Consulting | Brand Iron";
-const DESCRIPTION = "Connect marketing, sales, CRM, automation, and analytics into a measurable revenue system built to improve conversion and accelerate growth.";
+const TITLE = "Revenue Engineering Agency in Denver | Brand Iron";
+const DESCRIPTION = "Connect brand, GTM and sales into one predictable growth system. Revenue engineering in Denver.";
 const URL = "https://brandiron.net/services/revenue-engineering/";
 const SOCIAL_IMAGE = "/images/shared/shared-footer-logo.jpeg";
 

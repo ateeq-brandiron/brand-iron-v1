@@ -284,7 +284,7 @@ export default function RevenueEngineeringPage() {
             Stop Letting Revenue Slip Through the Cracks
           </h2>
           <p className={`reveal${s2ViewInView ? ' visible' : ''}`} style={{ fontSize: 18, lineHeight: 1.8, color: "#555", marginBottom: 16 }}>
-            Revenue engineering is the discipline of connecting marketing, sales, CRM, automation, and reporting into one coordinated system, so the revenue you're already generating stops leaking out through broken handoffs. A revenue engineer audits that system end-to-end, from SaaS subscription funnels to enterprise sales pipelines, and rebuilds the connective tissue rather than bolting on another tool.
+            Revenue engineering is the discipline of connecting marketing, sales, CRM, automation, and reporting into one coordinated system, so the revenue you're already generating stops leaking out through broken handoffs. A revenue engineer audits that system end-to-end, from SaaS subscription funnels to enterprise sales pipelines, and rebuilds the connective tissue rather than bolting on another tool. Brand Iron's revenue engineers are based in Denver and work with B2B companies nationwide.
           </p>
           <p className={`reveal${s2ViewInView ? ' visible' : ''}`} style={{ fontSize: 18, lineHeight: 1.8, color: "#555", marginBottom: 16 }}>
             Most companies already have the tools. The problem? They are not working together. Leads go cold. Follow-ups fall behind. Data gets scattered. Reporting gets muddy.

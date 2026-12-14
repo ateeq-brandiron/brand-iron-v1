@@ -228,7 +228,7 @@ export default function GTMPage() {
               Growth now depends on more than marketing. It requires a connected system that makes your business discoverable, builds trust across every touchpoint, and aligns strategy, visibility, demand generation, sales, automation, and analytics.
             </p>
             <p className={`reveal${s2ViewInView ? ' visible' : ''}`} style={{ fontSize: 16, lineHeight: 1.8, color: "#444", fontWeight: 600 }}>
-              The organizations winning market share aren&apos;t simply spending more. They&apos;re executing better through connected growth systems. That&apos;s the advantage of a modern go-to-market strategy.
+              The organizations winning market share aren&apos;t simply spending more. They&apos;re executing better through connected growth systems. That&apos;s the advantage of a modern go-to-market strategy, and it&apos;s the approach our Denver-based strategists bring to every B2B engagement.
             </p>
           </div>
 
