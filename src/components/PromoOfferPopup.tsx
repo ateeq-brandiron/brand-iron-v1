@@ -11,12 +11,17 @@ import { getAttribution } from "@/lib/attribution";
 // offer running mid-Dec through Jan 15). Hard-stops after OFFER_END so it
 // never lingers past the promotion. Suppressed on routes that already are
 // their own lead-capture flow, so it doesn't compete with a dedicated form.
-// Shows again on every visit if just closed (per Dec 2026 team discussion -
-// someone who dismisses it without redeeming should still see it next time
-// they're back). DISMISSED_KEY only gets set once the form is actually
-// submitted, so it stops nagging people who already claimed the offer.
+//
+// Collapsible-drawer behavior per Olivia's Dec 14 call feedback: closing the
+// full card (X, Escape, "No thanks") no longer hides it outright - it
+// shrinks to a small floating tab that stays on screen so anyone who wants
+// to come back to the offer can, without the full card reappearing and
+// blocking the page again. The tab persists across visits once collapsed
+// (matches the old WordPress site's behavior Katrina described) until
+// either the form is submitted (STATE_KEY -> "converted", gone for good) or
+// OFFER_END passes.
 const OFFER_END = new Date("2027-01-16T00:00:00");
-const DISMISSED_KEY = "bi-promo-25-dismissed";
+const STATE_KEY = "bi-promo-25-state"; // undefined | "collapsed" | "converted"
 const SUPPRESSED_ROUTES = ["/growth-review/", "/ai-visibility-audit/", "/contact/"];
 const SHOW_DELAY_MS = 12000;
 // Guards against exit-intent firing within the first few seconds of a page
@@ -27,9 +32,11 @@ const SHOW_DELAY_MS = 12000;
 // whichever of the timer or exit-intent comes first.
 const MIN_EXIT_INTENT_DELAY_MS = 4000;
 
+type View = "hidden" | "collapsed" | "expanded";
+
 export default function PromoOfferPopup() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  const [view, setView] = useState<View>("hidden");
   const [step, setStep] = useState<1 | 2>(1);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -41,18 +48,25 @@ export default function PromoOfferPopup() {
   useEffect(() => {
     if (suppressed) return;
     if (new Date() > OFFER_END) return;
-    let dismissed = false;
+    let state: string | null = null;
     try {
-      dismissed = localStorage.getItem(DISMISSED_KEY) === "1";
+      state = localStorage.getItem(STATE_KEY);
     } catch {}
-    if (dismissed) return;
 
+    if (state === "converted") return;
+    if (state === "collapsed") {
+      setView("collapsed");
+      return;
+    }
+
+    // Never seen yet - run the timer/exit-intent dance once to show the
+    // full card the first time.
     let shown = false;
     let exitIntentArmed = false;
     const show = () => {
       if (shown) return;
       shown = true;
-      setOpen(true);
+      setView("expanded");
     };
 
     const timer = window.setTimeout(show, SHOW_DELAY_MS);
@@ -73,7 +87,23 @@ export default function PromoOfferPopup() {
   }, [suppressed]);
 
   function dismiss() {
-    setOpen(false);
+    // Escape is listened for globally - ignore it unless the full card is
+    // actually open, so it can't spawn the collapsed tab out of nowhere.
+    if (view !== "expanded") return;
+    // Already converted (viewing the "You're In!" step) - nothing left to
+    // offer, so this closes for good instead of collapsing to a tab.
+    if (step === 2) {
+      setView("hidden");
+      return;
+    }
+    setView("collapsed");
+    try {
+      localStorage.setItem(STATE_KEY, "collapsed");
+    } catch {}
+  }
+
+  function expand() {
+    setView("expanded");
   }
 
   useEscapeClose(dismiss);
@@ -99,14 +129,39 @@ export default function PromoOfferPopup() {
     if (result?.success) {
       setStep(2);
       try {
-        localStorage.setItem(DISMISSED_KEY, "1");
+        localStorage.setItem(STATE_KEY, "converted");
       } catch {}
     } else {
       setError(result?.error || "Something went wrong sending your request. Please try again or email us directly.");
     }
   }
 
-  if (!open || suppressed) return null;
+  if (view === "hidden" || suppressed) return null;
+
+  if (view === "collapsed") {
+    return (
+      <button
+        onClick={expand}
+        aria-label="Reopen 25% off offer"
+        style={{
+          position: "fixed", right: 20, bottom: 20, zIndex: 9999,
+          display: "flex", alignItems: "center", gap: 8,
+          padding: "14px 20px", borderRadius: 999,
+          background: "#0F1B2D", border: "1px solid rgba(216,115,7,0.45)",
+          boxShadow: "0 12px 32px rgba(0,0,0,0.35)",
+          color: "#FFFFFF", cursor: "pointer",
+          fontFamily: "var(--font-montserrat), sans-serif", fontSize: 13, fontWeight: 700,
+          letterSpacing: "0.04em", transition: "transform 0.2s, border-color 0.2s",
+          animation: "scaleIn 0.25s ease-out",
+        }}
+        onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.borderColor = "#d87307"; }}
+        onMouseLeave={e => { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.borderColor = "rgba(216,115,7,0.45)"; }}
+      >
+        <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#d87307", flexShrink: 0 }} />
+        25% Off Brand Iron Premium →
+      </button>
+    );
+  }
 
   return (
     <div
