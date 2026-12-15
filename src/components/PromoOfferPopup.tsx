@@ -144,7 +144,12 @@ export default function PromoOfferPopup() {
         onClick={expand}
         aria-label="Reopen 25% off offer"
         style={{
-          position: "fixed", right: 20, bottom: 20, zIndex: 9999,
+          // Bottom-left, not bottom-right, so it never overlaps the
+          // Site2CRM chat widget bubble (bottom-right) - that widget's
+          // footprint changes size (collapsed bubble vs. open panel,
+          // unread badge), so stacking above it would risk overlapping
+          // again rather than avoiding the conflict outright.
+          position: "fixed", left: 20, bottom: 20, zIndex: 9999,
           display: "flex", alignItems: "center", gap: 8,
           padding: "14px 20px", borderRadius: 999,
           background: "#0F1B2D", border: "1px solid rgba(216,115,7,0.45)",
