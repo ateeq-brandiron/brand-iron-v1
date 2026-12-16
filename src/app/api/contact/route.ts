@@ -41,10 +41,10 @@ export async function POST(request: Request) {
   // Each source form declares its own formId (see src/app/contact/page.tsx,
   // src/components/AuditModal.tsx, src/components/GrowthReviewModal.tsx,
   // src/components/WebsiteInquiryModal.tsx, src/components/OutboundStrategyReviewModal.tsx,
-  // src/components/RevenueStrategistModal.tsx, src/components/PromoOfferPopup.tsx). Only
-  // one SharpSpring list exists today, so every form falls back to it; a
-  // form-specific env var (once provided) takes over automatically without
-  // any other code changes.
+  // src/components/RevenueStrategistModal.tsx, src/components/PromoOfferPopup.tsx). Each
+  // one maps to its own SharpSpring list and campaign below; a form whose
+  // env vars aren't set falls back to the general-inquiry list/campaign
+  // rather than being dropped.
   const FORM_LABELS: Record<string, string> = {
     general_inquiry: "General Inquiry",
     ai_visibility_audit: "AI Visibility Audit",
@@ -70,6 +70,19 @@ export async function POST(request: Request) {
     newsletter: process.env.SHARPSPRING_NEWSLETTER_LIST_ID,
   };
   const listID = LIST_ID_BY_FORM[formId as string] || process.env.SHARPSPRING_CONTACT_FORM_LIST_ID;
+
+  const CAMPAIGN_ID_BY_FORM: Record<string, string | undefined> = {
+    general_inquiry: process.env.SHARPSPRING_CONTACT_FORM_CAMPAIGN_ID,
+    ai_visibility_audit: process.env.SHARPSPRING_AI_VISIBILITY_CAMPAIGN_ID,
+    gtm_growth_review: process.env.SHARPSPRING_GTM_GROWTH_REVIEW_CAMPAIGN_ID,
+    website_inquiry: process.env.SHARPSPRING_WEBSITE_INQUIRY_CAMPAIGN_ID,
+    branding_proposal: process.env.SHARPSPRING_BRANDING_PROPOSAL_CAMPAIGN_ID,
+    outbound_strategy_review: process.env.SHARPSPRING_OUTBOUND_STRATEGY_REVIEW_CAMPAIGN_ID,
+    revenue_strategist_review: process.env.SHARPSPRING_REVENUE_STRATEGIST_CAMPAIGN_ID,
+    promo_25_off: process.env.SHARPSPRING_PROMO_25_OFF_CAMPAIGN_ID,
+    newsletter: process.env.SHARPSPRING_NEWSLETTER_CAMPAIGN_ID,
+  };
+  const campaignID = CAMPAIGN_ID_BY_FORM[formId as string] || process.env.SHARPSPRING_CONTACT_FORM_CAMPAIGN_ID;
 
   if (!accountID || !secretKey) {
     console.error("[api/contact] SHARPSPRING_ACCOUNT_ID / SHARPSPRING_SECRET_KEY missing from process.env at request time");
@@ -146,7 +159,7 @@ export async function POST(request: Request) {
 
   try {
     const data = await callSharpSpring("createLeads", {
-      objects: [{ emailAddress: email, ...leadFields }],
+      objects: [{ emailAddress: email, ...leadFields, ...(campaignID ? { campaignID } : {}) }],
     });
 
     const createResult = data?.result?.creates?.[0];
@@ -163,7 +176,10 @@ export async function POST(request: Request) {
       // (audit, growth review, general inquiry, ...) with the same address,
       // so this must never block or overwrite prior history. Append the new
       // submission to the existing record's description instead of
-      // replacing it, and treat it as success either way.
+      // replacing it, and treat it as success either way. This update
+      // deliberately omits campaignID too - a returning lead keeps whatever
+      // campaign it was originally attributed to, rather than getting
+      // reassigned to whatever form they happened to fill out this time.
       if (errCode === 301) {
         try {
           const lookup = await callSharpSpring("getLeads", { where: { emailAddress: email }, limit: 1, offset: 0 });
