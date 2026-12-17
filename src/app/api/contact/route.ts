@@ -130,9 +130,9 @@ export async function POST(request: Request) {
     description,
   };
 
-  async function callSharpSpring(method: string, params: Record<string, unknown>) {
+  async function callSharpSpring(method: string, params: Record<string, unknown>, version: "v1" | "v1.2" = "v1") {
     const res = await fetch(
-      `https://api.sharpspring.com/pubapi/v1/?accountID=${encodeURIComponent(accountID!)}&secretKey=${encodeURIComponent(secretKey!)}`,
+      `https://api.sharpspring.com/pubapi/${version}/?accountID=${encodeURIComponent(accountID!)}&secretKey=${encodeURIComponent(secretKey!)}`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -145,16 +145,48 @@ export async function POST(request: Request) {
     return res.json();
   }
 
-  // Adds the lead to the "Brand Iron Contact Form" SharpSpring list (via its
-  // ID, set as SHARPSPRING_CONTACT_FORM_LIST_ID). Best-effort: list placement
-  // should never block or fail the visitor's form submission.
-  async function addToContactList() {
-    if (!listID) return;
-    try {
-      await callSharpSpring("addListMemberEmailAddress", { objects: [{ emailAddress: email, listID }] });
-    } catch (err) {
-      console.error("[api/contact] Could not add lead to SharpSpring list:", err instanceof Error ? err.message : err);
+  // Adds the lead to its form's SharpSpring list (LIST_ID_BY_FORM above).
+  // List membership is what triggers the "BI Website - New Lead Notification"
+  // workflow in SharpSpring, so this step is what makes lead alerts fire.
+  //
+  // SharpSpring answers HTTP 200 even when a call fails - the real outcome is
+  // inside the JSON body (top-level "error" and result.creates[0]). The old
+  // version never inspected that body, so failed list adds were silently
+  // swallowed. This version checks the body, logs SharpSpring's full reply,
+  // and tries in order: add by lead ID (v1.2), add by email (v1.2), add by
+  // email (v1). Best-effort: list placement never blocks or fails the
+  // visitor's form submission.
+  async function addToContactList(leadId?: string | number) {
+    if (!listID) {
+      console.warn(`[api/contact] No SharpSpring list ID configured for form "${formId}" - lead not added to any list, so no notification will fire.`);
+      return;
     }
+
+    const attempts: Array<{ version: "v1" | "v1.2"; method: string; params: Record<string, unknown> }> = [];
+    if (leadId) {
+      attempts.push({ version: "v1.2", method: "addListMember", params: { objects: [{ listID, memberID: String(leadId) }] } });
+    }
+    attempts.push({ version: "v1.2", method: "addListMemberEmailAddress", params: { objects: [{ listID, emailAddress: email }] } });
+    attempts.push({ version: "v1", method: "addListMemberEmailAddress", params: { objects: [{ listID, emailAddress: email }] } });
+
+    for (const { version, method, params } of attempts) {
+      try {
+        const data = await callSharpSpring(method, params, version);
+        const item = data?.result?.creates?.[0] ?? data?.result?.updates?.[0];
+        const topLevelError = Array.isArray(data?.error) ? data.error.length > 0 : Boolean(data?.error);
+        const itemErrorCode = item?.error?.code;
+        // 301 = already a member of this list, which is fine.
+        const ok = !topLevelError && (item ? item.success === true || itemErrorCode === 301 : true);
+        if (ok) {
+          console.info(`[api/contact] Added lead to SharpSpring list ${listID} via ${version} ${method}`);
+          return;
+        }
+        console.error(`[api/contact] SharpSpring ${version} ${method} did not add lead to list ${listID}:`, JSON.stringify(data));
+      } catch (err) {
+        console.error(`[api/contact] SharpSpring ${version} ${method} request failed for list ${listID}:`, err instanceof Error ? err.message : err);
+      }
+    }
+    console.error(`[api/contact] All attempts to add ${email} to SharpSpring list ${listID} failed - no lead notification will fire.`);
   }
 
   try {
@@ -181,10 +213,11 @@ export async function POST(request: Request) {
       // campaign it was originally attributed to, rather than getting
       // reassigned to whatever form they happened to fill out this time.
       if (errCode === 301) {
+        let existingId: string | number | undefined;
         try {
           const lookup = await callSharpSpring("getLeads", { where: { emailAddress: email }, limit: 1, offset: 0 });
           const existingLead = lookup?.result?.lead?.[0];
-          const existingId = existingLead?.id;
+          existingId = existingLead?.id;
           if (existingId) {
             const timestamp = new Date().toISOString();
             const mergedDescription = [
@@ -199,7 +232,7 @@ export async function POST(request: Request) {
         } catch (updateErr) {
           console.error("[api/contact] Duplicate lead (301); follow-up update failed:", updateErr instanceof Error ? updateErr.message : updateErr);
         }
-        await addToContactList();
+        await addToContactList(existingId);
         return Response.json({ success: true });
       }
 
@@ -210,7 +243,7 @@ export async function POST(request: Request) {
       );
     }
 
-    await addToContactList();
+    await addToContactList(createResult?.id);
     return Response.json({ success: true });
   } catch (err) {
     console.error("[api/contact] Could not reach SharpSpring:", err instanceof Error ? err.message : err);
