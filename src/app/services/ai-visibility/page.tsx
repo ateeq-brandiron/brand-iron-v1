@@ -427,15 +427,15 @@ export default function AIVisibilityPage() {
             <p style={{ fontFamily: "var(--font-montserrat), sans-serif", fontSize: 17, lineHeight: 1.8, color: "#444", marginBottom: 32 }}>
               The organizations that win tomorrow aren&apos;t simply easier to find, they&apos;re easier to trust. That&apos;s why Brand Iron goes beyond traditional SEO. We help organizations build the technical foundation, digital authority, and AI readiness needed to become discoverable, trusted, and recommended across today&apos;s evolving search landscape.
             </p>
-            <button onClick={() => setAuditOpen(true)} style={{
+            <Link href="/ai-visibility-audit/" style={{
               display: "inline-block", fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 700, fontSize: 13,
               letterSpacing: "0.14em", textTransform: "uppercase",
               background: "#d87307", color: "#FFFFFF", border: "none", cursor: "pointer",
-              padding: "14px 36px", borderRadius: 6, transition: "background 0.2s",
+              padding: "14px 36px", borderRadius: 6, transition: "background 0.2s", textDecoration: "none",
             }}
-            onMouseEnter={e => ((e.currentTarget as HTMLButtonElement).style.background = "#c46305")}
-            onMouseLeave={e => ((e.currentTarget as HTMLButtonElement).style.background = "#d87307")}
-            >Get Free AI Visibility Audit</button>
+            onMouseEnter={e => ((e.currentTarget as HTMLAnchorElement).style.background = "#c46305")}
+            onMouseLeave={e => ((e.currentTarget as HTMLAnchorElement).style.background = "#d87307")}
+            >Get Free AI Visibility Audit</Link>
           </div>
         </div>
       </section>
@@ -782,18 +782,18 @@ export default function AIVisibilityPage() {
                 >
                   Schedule an AI Visibility Strategy Session
                 </Link>
-                <button onClick={() => setAuditOpen(true)} style={{
+                <Link href="/ai-visibility-audit/" style={{
                   background: "none", border: "none", cursor: "pointer",
                   fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 700, fontSize: 14,
                   letterSpacing: "0.08em", textTransform: "uppercase",
                   color: "#FFFFFF", borderBottom: "1px solid rgba(255,255,255,0.4)", paddingBottom: 2,
-                  transition: "color 0.2s, border-color 0.2s",
+                  transition: "color 0.2s, border-color 0.2s", textDecoration: "none",
                 }}
-                onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.color = "#f0a860"; (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(240,168,96,0.6)"; }}
-                onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.color = "#FFFFFF"; (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(255,255,255,0.4)"; }}
+                onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.color = "#f0a860"; (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(240,168,96,0.6)"; }}
+                onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.color = "#FFFFFF"; (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(255,255,255,0.4)"; }}
                 >
                   Get Free AI Visibility Audit
-                </button>
+                </Link>
               </div>
             </div>
           </div>

@@ -3,6 +3,12 @@ import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
 const confirmationByInterest: Record<string, string> = {
   "AI Visibility Audit (SEO/AEO)": "Your AI Visibility Audit is in the queue - results will be ready within 24 hours.",
   "GTM Growth Review": "Your GTM Growth Review is in the queue - results will be ready within 24 hours.",
@@ -19,6 +25,17 @@ function ThankYouContent() {
   useEffect(() => {
     setMessage(confirmationByInterest[interest] || defaultConfirmation);
   }, [interest]);
+
+  // Fires once per page view (not tied to the interest-lookup effect above,
+  // which can re-run) so a lead conversion is counted exactly once per
+  // successful form submission landing here.
+  useEffect(() => {
+    try {
+      window.gtag?.("event", "generate_lead", {
+        lead_type: interest || "general_inquiry",
+      });
+    } catch {}
+  }, []);
 
   return (
     <section style={{ background: "#F5F0E8", minHeight: "70vh", display: "flex", alignItems: "center", padding: "140px 24px 80px" }}>

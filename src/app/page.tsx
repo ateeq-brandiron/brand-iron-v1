@@ -532,16 +532,16 @@ export default function Home() {
             <p style={{ fontFamily: "var(--font-montserrat), sans-serif", fontSize: 16, fontWeight: 600, lineHeight: 1.8, color: "#1a1a1a", marginBottom: 20 }}>
               Wondering how your business performs across today&apos;s buying journey?
             </p>
-            <button onClick={() => setAuditOpen(true)} style={{
+            <Link href="/ai-visibility-audit/" style={{
               fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 700, fontSize: 13,
               letterSpacing: "0.14em", textTransform: "uppercase",
               background: "#d87307", color: "#FFFFFF", border: "none", cursor: "pointer",
               padding: "14px 32px", borderRadius: 6,
-              display: "inline-block", transition: "background 0.2s",
+              display: "inline-block", transition: "background 0.2s", textDecoration: "none",
             }}
-            onMouseEnter={e => ((e.currentTarget as HTMLButtonElement).style.background = "#c46305")}
-            onMouseLeave={e => ((e.currentTarget as HTMLButtonElement).style.background = "#d87307")}
-            >Get My Free AI Visibility Audit</button>
+            onMouseEnter={e => ((e.currentTarget as HTMLAnchorElement).style.background = "#c46305")}
+            onMouseLeave={e => ((e.currentTarget as HTMLAnchorElement).style.background = "#d87307")}
+            >Get My Free AI Visibility Audit</Link>
           </div>
         </div>
       </section>
@@ -588,17 +588,17 @@ export default function Home() {
             <p style={{ fontFamily: "var(--font-montserrat), sans-serif", fontSize: 14, lineHeight: 1.8, color: "#444", marginBottom: 24 }}>
               We&apos;ll identify your biggest growth bottlenecks and provide practical recommendations.
             </p>
-            <button onClick={() => setGrowthReviewOpen(true)} style={{
+            <Link href="/growth-review/" style={{
               display: "inline-block",
               fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 700, fontSize: 13,
               letterSpacing: "0.14em", textTransform: "uppercase",
               background: "#d87307", color: "#FFFFFF", border: "none", cursor: "pointer",
               padding: "14px 32px", borderRadius: 6,
-              transition: "background 0.2s",
+              transition: "background 0.2s", textDecoration: "none",
             }}
-            onMouseEnter={e => ((e.currentTarget as HTMLButtonElement).style.background = "#c46305")}
-            onMouseLeave={e => ((e.currentTarget as HTMLButtonElement).style.background = "#d87307")}
-            >Request a GTM Growth Review</button>
+            onMouseEnter={e => ((e.currentTarget as HTMLAnchorElement).style.background = "#c46305")}
+            onMouseLeave={e => ((e.currentTarget as HTMLAnchorElement).style.background = "#d87307")}
+            >Request a GTM Growth Review</Link>
           </div>
         </div>
       </section>
@@ -717,9 +717,10 @@ export default function Home() {
               <p style={{ fontFamily: "var(--font-montserrat), sans-serif", fontSize: 16, fontWeight: 600, lineHeight: 1.8, color: "#1a1a1a", marginBottom: 28 }}>
                 That&apos;s the role Brand Iron was built to play.
               </p>
-              <p style={{ fontFamily: "var(--font-montserrat), sans-serif", fontSize: 16, fontWeight: 600, lineHeight: 1.8, color: "#1a1a1a", marginBottom: 20 }}>
+              <Link href="/services/revenue-engineering/" style={{ display: "inline-block", fontFamily: "var(--font-montserrat), sans-serif", fontSize: 16, fontWeight: 600, lineHeight: 1.8, color: "#1a1a1a", marginBottom: 20, textDecoration: "underline", textUnderlineOffset: 3 }}>
                 See How We Engineer Growth
-              </p>
+              </Link>
+              <br />
               <Link href="/services/" style={{
                 display: "inline-block",
                 fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 700, fontSize: 13,
