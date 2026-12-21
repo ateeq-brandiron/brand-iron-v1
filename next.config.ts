@@ -2,12 +2,17 @@ import type { NextConfig } from "next";
 
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://api.site2crm.io https://t.contentsquare.net",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://api.site2crm.io https://t.contentsquare.net https://www.clarity.ms https://*.clarity.ms https://c.bing.com",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: https://i.ytimg.com https://api.site2crm.io https://site2crm.io",
+  "img-src 'self' data: https://i.ytimg.com https://api.site2crm.io https://site2crm.io https://www.clarity.ms https://*.clarity.ms https://c.bing.com",
   "font-src 'self'",
   "media-src 'self'",
-  "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://api.site2crm.io https://t.contentsquare.net",
+  // Clarity's loader (www.clarity.ms) hands data collection off to lettered
+  // subdomains (a.clarity.ms, k.clarity.ms, etc.) and shares infra with Bing
+  // (c.bing.com) for its sync pixel - script-src alone isn't enough, these
+  // also need connect-src/img-src or the beacons get silently CSP-blocked
+  // after the script itself loads fine. Per https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-csp
+  "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://api.site2crm.io https://t.contentsquare.net https://www.clarity.ms https://*.clarity.ms https://c.bing.com",
   "frame-ancestors 'none'",
   "object-src 'none'",
   "base-uri 'self'",
