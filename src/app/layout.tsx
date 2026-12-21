@@ -89,6 +89,21 @@ export default function RootLayout({
           defer
           strategy="beforeInteractive"
         />
+        {/* Microsoft Clarity session recording/heatmaps. Vendor snippet asks
+            for <head> placement, but inline beforeInteractive scripts don't
+            reliably execute with next/script in this Next.js version (tested:
+            window.clarity stayed undefined) - afterInteractive is what GA4's
+            own inline init script below already uses successfully, so this
+            matches that proven pattern instead. */}
+        <Script id="clarity-init" strategy="afterInteractive">
+          {`
+            (function(c,l,a,r,i,t,y){
+                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", "zv303wpltz");
+          `}
+        </Script>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-BDTVFDLTDK"
           strategy="afterInteractive"
