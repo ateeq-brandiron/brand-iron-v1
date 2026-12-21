@@ -2,7 +2,14 @@ import type { NextConfig } from "next";
 
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://api.site2crm.io https://t.contentsquare.net https://www.clarity.ms https://*.clarity.ms https://c.bing.com",
+  // SharpSpring's visitor-tracking script (SharpSpringTracking.tsx) loads
+  // from an account-specific "koi-<id>.marketingautomation.services"
+  // subdomain - separate from site2crm.io above, which is the unrelated
+  // Site2CRM chat widget. That tracking domain was never allowlisted, so
+  // the browser has been silently blocking it the same way it was
+  // blocking Clarity. Wildcarding *.marketingautomation.services covers
+  // the exact subdomain plus a future SharpSpring-side rotation of it.
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://api.site2crm.io https://t.contentsquare.net https://www.clarity.ms https://*.clarity.ms https://c.bing.com https://*.marketingautomation.services",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https://i.ytimg.com https://api.site2crm.io https://site2crm.io https://www.clarity.ms https://*.clarity.ms https://c.bing.com",
   "font-src 'self'",
@@ -12,7 +19,7 @@ const CSP = [
   // (c.bing.com) for its sync pixel - script-src alone isn't enough, these
   // also need connect-src/img-src or the beacons get silently CSP-blocked
   // after the script itself loads fine. Per https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-csp
-  "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://api.site2crm.io https://t.contentsquare.net https://www.clarity.ms https://*.clarity.ms https://c.bing.com",
+  "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://region1.google-analytics.com https://api.site2crm.io https://t.contentsquare.net https://www.clarity.ms https://*.clarity.ms https://c.bing.com https://*.marketingautomation.services",
   "frame-ancestors 'none'",
   "object-src 'none'",
   "base-uri 'self'",
